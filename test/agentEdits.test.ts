@@ -192,6 +192,14 @@ describe('addElement', () => {
     expectRoundTrip(result.elements);
   });
 
+  it('keeps a text named like another type as text', () => {
+    const result = ok(addElement(context(), { parent: 'card_a1b2', text: 'Email', name: 'Input' }));
+    const added = Object.values(result.elements).find((el) => el.text === 'Email');
+    expect(added?.type).toBe('text');
+    expect(added?.name).toBe('input');
+    expectRoundTrip(result.elements);
+  });
+
   it('adds a container at a given position', () => {
     const result = ok(addElement(context(), { parent: 'a1b2', index: 0, css: 'height: 2px; background: #ccc' }));
     const first = result.elements['a1b2']?.childIds[0];

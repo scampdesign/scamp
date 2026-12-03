@@ -1,5 +1,6 @@
 // generateCode/internal.ts — split out of generateCode.ts (4.5).
 import { effectiveDisplay } from "../effectiveDisplay";
+import { escapeNameSlug } from "../classPrefix";
 import { ROOT_ELEMENT_ID, slugifyName, type ScampElement } from "../element";
 
 /**
@@ -87,7 +88,7 @@ export const classNameFor = (el: ScampElement): string => {
   if (el.type === 'component-instance') {
     return el.instanceId ?? `inst_${el.id}`;
   }
-  const prefix = el.name ? slugifyName(el.name) : '';
+  const prefix = el.name ? escapeNameSlug(slugifyName(el.name), el.type) : '';
   const defaultPrefix =
     el.type === 'image'
       ? 'img'

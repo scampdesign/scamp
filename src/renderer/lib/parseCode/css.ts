@@ -502,8 +502,10 @@ export const parseCssDeclarations = (
       // mark `isPreset` based on structural equivalence to the
       // canonical preset body if the name matches.
       const name = node.params.trim();
+      // Each frame keeps its own indent (postcss leaves it in raws.before),
+      // so the body really is verbatim and regenerates byte for byte.
       const body = (node.nodes ?? [])
-        .map((child) => child.toString())
+        .map((child, i) => (child.raws.before ?? '').replace(i === 0 ? /^[\r\n]+/ : /^\r?\n/, '') + child.toString())
         .join('\n');
       keyframesBlocks.push({
         name,

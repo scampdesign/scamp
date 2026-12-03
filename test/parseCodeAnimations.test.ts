@@ -238,6 +238,36 @@ describe('parseCode — round-trip invariants', () => {
     expect(second.keyframesBlocks).toEqual(first.keyframesBlocks);
   });
 
+  it('keeps a preset @keyframes body byte for byte, indent and all', () => {
+    const css = `.root {
+  position: relative;
+}
+
+.rect_a1b2 {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  animation: fade-in 300ms ease forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+
+  to { opacity: 1; }
+}
+`;
+    const parsed = parseCode(HOME_TSX, css);
+    expect(parsed.keyframesBlocks[0]?.body).toBe('  from { opacity: 0; }\n\n  to { opacity: 1; }');
+    const regenerated = generateCode({
+      elements: parsed.elements,
+      rootId: parsed.rootId,
+      pageName: 'home',
+      customMediaBlocks: parsed.customMediaBlocks,
+      pageKeyframesBlocks: parsed.keyframesBlocks,
+    });
+    expect(regenerated.css).toContain('@keyframes fade-in {\n  from { opacity: 0; }\n\n  to { opacity: 1; }\n}');
+  });
+
   it('round-trips a hover animation', () => {
     const css = `.root {
   position: relative;
