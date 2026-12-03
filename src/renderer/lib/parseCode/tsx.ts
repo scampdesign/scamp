@@ -1,5 +1,6 @@
 // parseCode/tsx.ts — split out of parseCode.ts (4.4).
 import { normalizeRootClassNamePassthroughWithMap } from "../classNamePassthrough";
+import { unescapeNamePrefix } from "../classPrefix";
 import { type SourceMap } from "../sourceMap";
 import {
   ROOT_ELEMENT_ID,
@@ -807,7 +808,7 @@ export const parseTsxStructure = (rawTsx: string): RawElement[] => {
             prefix !== 'img' &&
             prefix !== 'input'
           ) {
-            parsedName = prefix;
+            parsedName = unescapeNamePrefix(prefix, type);
           }
         }
 

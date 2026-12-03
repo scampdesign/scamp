@@ -22,6 +22,7 @@ import {
   slugifyName,
 } from './element/tree';
 import { TAG_OPTIONS } from './elementTags';
+import { escapeNameSlug } from './classPrefix';
 import { classNameFor, generateCode } from './generateCode';
 import { parseCode } from './parseCode';
 import { editVariants } from './agentVariants';
@@ -328,7 +329,8 @@ export const addElement = (
 
   const id = freshElementId(ctx.elements);
   const slug = typeof args.name === 'string' ? slugifyName(args.name) : '';
-  const className = `${slug.length > 0 ? slug : isText ? 'text' : 'rect'}_${id}`;
+  const named = escapeNameSlug(slug, isText ? 'text' : 'rectangle');
+  const className = `${named.length > 0 ? named : isText ? 'text' : 'rect'}_${id}`;
   // Placeholder words: the real text is set on the model below, so it
   // never has to be escaped into JSX here.
   const tsx = `<div data-scamp-id="root" className={styles.root}><${tag} data-scamp-id="${id}" className={styles.${className}}>${isText ? 'x' : ''}</${tag}></div>`;
